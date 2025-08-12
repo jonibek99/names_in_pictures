@@ -47,16 +47,17 @@ def send_name_image(chat_id, bot, name):
 def start(update: Update, context: CallbackContext):
     chat_id = update.message.chat_id
     bot = context.bot
+  
     bot.send_message(
         chat_id=chat_id,
-        text=f"Hello @ {update.effective_user.username or update.effective_user.first_name} Welcome to my bot",
+        text=f"@ {update.effective_user.username or update.effective_user.first_name} Welcome to my bot",
     )
 def mesage_handler(update:Update,context:CallbackContext):
     chat_id = update.message.chat_id
-    name = update.message.text.strip()
+    name = update.message.text.strip().lower().capitalize()
     bot = context.bot
 
-    send_name_image(chat_id, bot, name)
+    send_name_image(chat_id, bot, f"♥️♥️♥️{ name}♥️♥️♥️")
     if not user_info.search(Query().chat_id == chat_id):
         user_info.insert({
         'chat_id': chat_id,
@@ -65,7 +66,7 @@ def mesage_handler(update:Update,context:CallbackContext):
         'last_name': update.effective_user.last_name,
         'text':name
         })
-    update.message.reply_text(f"siz yozdingiz {name}")
+    update.message.reply_text(f"siz yozdingiz ♥️♥️♥️{ name}♥️♥️♥️")
 
 dispatcher.add_handler(CommandHandler("start", start))
 dispatcher.add_handler(MessageHandler(Filters.text & ~Filters.command, mesage_handler))
